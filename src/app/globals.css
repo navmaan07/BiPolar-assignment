@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050505;
+  --foreground: #ffffff;
+  --accent-blue: #00e5ff;
+  --accent-green: #00ff41;
+  --accent-purple: #d500f9;
+  --accent-blue-rgb: 0, 229, 255;
+  --accent-purple-rgb: 213, 0, 249;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-green: var(--accent-green);
+  --color-accent-purple: var(--accent-purple);
+  
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-syne);
+}
+
+body {
+  background: #000;
+  color: var(--foreground);
+  font-family: var(--font-inter), sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Global Grain Overlay */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+  opacity: 0.2;
+  z-index: 10000;
+  mix-blend-mode: overlay;
+}
+
+/* Glassmorphism Utilities */
+@layer utilities {
+  .glass {
+    @apply bg-white/[0.03] backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.8),inset_0_0_1px_1px_rgba(255,255,255,0.05)];
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .glass:hover {
+    @apply bg-white/[0.06] border-white/20 shadow-[0_16px_48px_0_rgba(0,0,0,0.9),inset_0_0_1px_1px_rgba(255,255,255,0.1)];
+  }
+  
+  .glass-dark {
+    @apply bg-black/80 backdrop-blur-3xl border border-white/[0.05] shadow-[0_32px_64px_0_rgba(0,0,0,1),inset_0_0_1px_1px_rgba(255,255,255,0.02)];
+  }
+
+  .text-glow-blue {
+    text-shadow: 0 0 20px rgba(var(--accent-blue-rgb), 0.5), 0 0 40px rgba(var(--accent-blue-rgb), 0.2);
+  }
+
+  .text-glow-purple {
+    text-shadow: 0 0 20px rgba(var(--accent-purple-rgb), 0.5), 0 0 40px rgba(var(--accent-purple-rgb), 0.2);
+  }
+
+  .mesh-gradient {
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(var(--accent-blue-rgb), 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(var(--accent-purple-rgb), 0.1) 0px, transparent 50%);
+  }
+  
+  .heading-xl {
+    @apply text-7xl md:text-[14rem] font-display font-black tracking-tighter leading-[0.7] uppercase;
+    filter: drop-shadow(0 0 30px rgba(var(--accent-blue-rgb), 0.3));
+  }
+
+  .btn-premium {
+    @apply relative px-8 py-4 bg-white text-black font-display font-bold uppercase tracking-widest overflow-hidden transition-all duration-500 hover:tracking-[0.3em] hover:bg-accent-blue;
+  }
+}
